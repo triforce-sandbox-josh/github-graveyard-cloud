@@ -25,8 +25,10 @@ teams:
   frontend: {}
   security: { github: false, members: [markrickert] }
   platform: { github: false, members: [joshuayoes] }
-  design: {}
-  legal: {}
+  # Design and Legal each have one GitHub member (trevor-coleman), so their own PRs touching these
+  # folders could never be approved. A second owner each, picked at random from the repo's people.
+  design: { also: [coolsoftwaretyler] }
+  legal: { also: [markrickert] }
 
 # Identity only: Slack IDs and an about line. Teams list who is on them.
 people:
