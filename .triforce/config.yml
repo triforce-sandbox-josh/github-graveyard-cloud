@@ -86,6 +86,8 @@ options:
   rationale: nudge
   merge_when_ready: true
   merge_method: squash
+  # SL3: a protected domain's approval may come from Slack (aitriforce-cloud spec/14-slack.md).
+  protected_approvals_outside_github: true
 
 models:
   # Debug only (aitriforce-cloud ADR 0035, D-018): show the first line of the Anthropic API's own

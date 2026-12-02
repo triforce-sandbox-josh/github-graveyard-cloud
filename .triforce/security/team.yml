@@ -1,6 +1,9 @@
 # Security: auth, privacy and data egress, payments, CI and test integrity.
 preset: security
 
+# Security's Slack channel (SL3 escalations, aitriforce-cloud spec/14-slack.md).
+slack_channel: C0CNW53Q3BQ
+
 domains:
   auth:
     description: >-
@@ -52,6 +55,8 @@ domains:
     paths: ["lib/github.ts", "lib/digs.ts", "lib/analytics.ts", "lib/site.ts", "components/Analytics.tsx", "app/api/dig/**"]
     level: required
     tier: high
+    # SL3: Security can approve a Slack request's escalation in Slack.
+    review_surfaces: [github, slack]
     reason: Data leaving the app, or what is stored about visitors.
 
   ci-test-integrity:
