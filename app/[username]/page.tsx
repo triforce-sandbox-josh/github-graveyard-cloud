@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { DigForm } from "@/components/DigForm";
 import { Digging } from "@/components/Digging";
 import { GraveGrid } from "@/components/GraveGrid";
+import { NotifyBox } from "@/components/NotifyBox";
 import { PayRespects } from "@/components/PayRespects";
 import { ShareBar } from "@/components/ShareBar";
 import { TopBar } from "@/components/TopBar";
@@ -163,6 +164,7 @@ async function GraveyardView({ params }: { params: PageProps<"/[username]">["par
               <p className="mt-3 text-lg text-haze">Every repo is alive and kicking. We don&apos;t trust it, but we respect it.</p>
             </div>
           )}
+          <NotifyBox login={g.login} />
           <RoastAFriend />
           <StarCard className="relative z-10 mt-20 -rotate-1" />
         </div>
