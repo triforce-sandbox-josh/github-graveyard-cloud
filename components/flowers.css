@@ -1,0 +1,68 @@
+/* Flower button, count and falling petals (components/Flowers.tsx). */
+
+.flower-count {
+  color: var(--ink);
+  opacity: 0.8;
+}
+
+/* Sits on the night section under the stone: bone on navy, like .chip there. */
+.flower-btn {
+  border: 1.5px solid rgba(244, 236, 223, 0.25);
+  background: var(--bone);
+  color: var(--night);
+  transition: transform 0.15s ease, background 0.2s, opacity 0.2s;
+}
+
+.flower-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+.flower-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.flower-btn[data-used="true"] {
+  background: transparent;
+  color: var(--bone);
+  opacity: 0.7;
+}
+
+.flower-fall {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  width: 14px;
+  height: 18px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #ffd1e0, #ff8fb3);
+  opacity: 0;
+  animation: petal-fall var(--t, 2.5s) ease-in var(--d, 0s) forwards;
+}
+
+@keyframes petal-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--x, 0px) * 0.3), 105vh) rotate(var(--r, 270deg));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flower-fall {
+    display: none;
+  }
+}

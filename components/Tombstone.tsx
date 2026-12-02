@@ -46,6 +46,7 @@ export function Tombstone({
   actions = true,
   linked = true,
   credit,
+  flowers,
 }: {
   grave: Grave;
   login: string;
@@ -57,6 +58,8 @@ export function Tombstone({
   linked?: boolean;
   /** X handle shown under the stone, linking to that dev's whole graveyard. */
   credit?: string;
+  /** The flower count, shown inside the stone (grave page only). */
+  flowers?: React.ReactNode;
 }) {
   const lg = size === "lg";
   const href = `/${login}/${encodeURIComponent(grave.name)}`;
@@ -108,6 +111,8 @@ export function Tombstone({
           <div className="flex-1" />
 
           <p className={`mt-3 font-display font-bold italic leading-snug text-ink/85 ${lg ? "text-xl" : "text-[13px]"}`}>“{grave.epitaph}”</p>
+
+          {flowers}
 
           <div className={`mt-3 flex items-center gap-2.5 rounded-full bg-paper/70 px-3 py-1 font-sans font-semibold text-ink ${lg ? "text-sm" : "text-[11px]"}`}>
             {grave.language && (
