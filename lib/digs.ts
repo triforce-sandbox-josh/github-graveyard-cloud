@@ -10,7 +10,7 @@ import { FieldValue, getFirestore } from "firebase-admin/firestore";
 // server's env reload instead of the first failure sticking until a restart.
 let cache: { raw: string | undefined; app: App | null } | undefined;
 
-function adminApp() {
+export function adminApp() {
   const raw = process.env.FIREBASE_SERVICE_ACCOUNT;
   if (cache && cache.raw === raw) return cache.app;
   let app: App | null = null;
