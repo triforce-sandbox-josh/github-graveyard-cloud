@@ -19,26 +19,30 @@ context: >
 # The Triforce teams. Each is the GitHub team of the same name in the triforce-sandbox-josh org:
 # who reviews is that team's membership on GitHub. Every owner here is a team; there are no roles
 # (aitriforce-cloud spec/04 §4A.10 (e)).
+# SL3 demo: Security is Mark only and Platform is Josh only, set here rather than in the org's
+# GitHub teams (github: false with members:, aitriforce-cloud ADR 0131).
 teams:
   frontend: {}
-  security: {}
-  platform: {}
+  security: { github: false, members: [markrickert] }
+  platform: { github: false, members: [joshuayoes] }
   design: {}
   legal: {}
 
 # Identity only: Slack IDs and an about line. Teams list who is on them.
 people:
-  joshuayoes: { slack: U0CK3LE6S6L, about: "Sandbox owner; security, CI and dependencies." }
+  joshuayoes: { slack: U0CK3LE6S6L, about: "Sandbox owner; Platform: dependencies and build config." }
   trevor-coleman: { slack: U0CJB6787JM, about: "Security, design and legal reviewer for the sandbox." }
-  uheron: { slack: U0CHTTB9HFZ }
+  markrickert: { slack: U0CM6PNT9K2, about: "Security reviewer for the sandbox." }
+  # Uliana requests from Slack only: no GitHub account in Triforce's eyes (aitriforce-cloud ADR 0073).
+  uliana-heron: { github: false, slack: U0CHTTB9HFZ }
   silasjmatson: { slack: U0CJFV80F3P }
 
 # Requester groups: who may start a Slack request, and which domains such a request may change
 # without an up-front stop. A requester group is never a team, owner or approver.
 # The requester's group decides what a request may change, so requests.as is not used.
 requesters:
-  marketing:
-    members: [uheron]       # people keys; github: false allowed
+  pxa:
+    members: [uliana-heron] # people keys; github: false allowed
     may_change: [shared-ui] # domain ids
 
 # Owns this file and approves new team folders.
