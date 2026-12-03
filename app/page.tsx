@@ -5,6 +5,7 @@ import { Tombstone } from "@/components/Tombstone";
 import { TopBar } from "@/components/TopBar";
 import { StarCard } from "@/components/StarCard";
 import { SpiderNest } from "@/components/Crawler";
+import { SkeletonRain } from "@/components/SkeletonRain";
 import { Cobweb, HangingSpider, NightEdge, NightGhosts, Sparkle, Swirl } from "@/components/Decor";
 import { getGraveyard, type Grave } from "@/lib/github";
 
@@ -80,6 +81,7 @@ const SPECIMENS: Grave[] = [
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
+      <SkeletonRain />
       <section className="dusk grain overflow-hidden pb-28 sm:pb-36">
         <TopBar home />
         <HangingSpider className="right-[12%] top-0 hidden w-[78px] sm:block" style={{ height: "clamp(150px, 26vh, 260px)" }} />
