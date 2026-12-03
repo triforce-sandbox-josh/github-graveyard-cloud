@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Digging } from "@/components/Digging";
+import { FlowerButton, FlowerCount, FlowersProvider } from "@/components/Flowers";
 import { Tombstone } from "@/components/Tombstone";
 import { TopBar } from "@/components/TopBar";
 import { Ghost, NightEdge, Sparkle, Swirl } from "@/components/Decor";
 import { getGraveyard } from "@/lib/github";
+import { getFlowerCount } from "@/lib/flowers";
 import { lifespanLabel, year } from "@/lib/format";
 import { graveTweet, graveUrl, xIntent } from "@/lib/share";
 import { after } from "next/server";
@@ -74,6 +76,8 @@ async function GraveView({ params }: { params: Props["params"] }) {
     );
   }
 
+  const flowerCount = await getFlowerCount(login, grave.name).catch(() => 0);
+
   return (
     <>
       <section className="dusk grain overflow-hidden pb-20 sm:pb-28">
@@ -111,7 +115,17 @@ async function GraveView({ params }: { params: Props["params"] }) {
         <NightEdge />
         <Swirl className="pointer-events-none absolute inset-0 -z-10 h-full w-full text-night-swirl" />
         <div className="relative mx-auto w-full max-w-[420px] px-4 pt-24">
-          <Tombstone grave={grave} login={login} size="lg" actions={false} position={res.ok ? res.data.graves.indexOf(grave) : 0} />
+          <FlowersProvider login={login} repo={grave.name} initial={flowerCount}>
+            <Tombstone
+              grave={grave}
+              login={login}
+              size="lg"
+              actions={false}
+              position={res.ok ? res.data.graves.indexOf(grave) : 0}
+              flowers={<FlowerCount large />}
+            />
+            <FlowerButton />
+          </FlowersProvider>
         </div>
         <div className="mt-14 text-center">
           <Link href={`/${login}`} className="chip inline-block rounded-full px-5 py-2.5 text-sm font-semibold">
