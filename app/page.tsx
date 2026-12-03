@@ -5,6 +5,7 @@ import { Tombstone } from "@/components/Tombstone";
 import { TopBar } from "@/components/TopBar";
 import { StarCard } from "@/components/StarCard";
 import { SpiderNest } from "@/components/Crawler";
+import { SkeletonRain } from "@/components/SkeletonRain";
 import { Cobweb, HangingSpider, NightEdge, NightGhosts, Sparkle, Swirl } from "@/components/Decor";
 import { getGraveyard, type Grave } from "@/lib/github";
 
@@ -105,7 +106,10 @@ export default function Home() {
             Type a GitHub username. We exhume every abandoned repo, carve its headstone and rule on the cause of death.
           </p>
 
-          <div className="fade-up mt-9 w-full max-w-[460px] -rotate-2" style={{ animationDelay: "240ms" }}>
+          <div className="mt-9 w-full max-w-2xl">
+            <SkeletonRain />
+          </div>
+          <div className="fade-up w-full max-w-[460px] -rotate-2" style={{ animationDelay: "240ms" }}>
             <DigForm autoFocus />
           </div>
         </div>
