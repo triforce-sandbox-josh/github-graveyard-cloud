@@ -43,7 +43,7 @@ export function SkeletonRain() {
       <button
         type="button"
         onClick={start}
-        className="fixed bottom-4 right-4 z-[70] rounded-full bg-ink px-4 py-2 text-sm font-bold text-peach shadow-lg"
+        className="mb-4 block w-full rounded-full bg-ink px-6 py-3 text-base font-bold text-peach shadow-lg"
       >
         💀 Skeleton rain
       </button>

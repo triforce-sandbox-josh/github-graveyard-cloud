@@ -81,7 +81,6 @@ const SPECIMENS: Grave[] = [
 export default function Home() {
   return (
     <main className="flex flex-1 flex-col">
-      <SkeletonRain />
       <section className="dusk grain overflow-hidden pb-28 sm:pb-36">
         <TopBar home />
         <HangingSpider className="right-[12%] top-0 hidden w-[78px] sm:block" style={{ height: "clamp(150px, 26vh, 260px)" }} />
@@ -107,7 +106,10 @@ export default function Home() {
             Type a GitHub username. We exhume every abandoned repo, carve its headstone and rule on the cause of death.
           </p>
 
-          <div className="fade-up mt-9 w-full max-w-[460px] -rotate-2" style={{ animationDelay: "240ms" }}>
+          <div className="mt-9 w-full max-w-2xl">
+            <SkeletonRain />
+          </div>
+          <div className="fade-up w-full max-w-[460px] -rotate-2" style={{ animationDelay: "240ms" }}>
             <DigForm autoFocus />
           </div>
         </div>
